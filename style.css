@@ -1,0 +1,21 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+.active-nav {
+    color: #fbbf24;
+    font-weight: 600;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 350px;
+    }
+}

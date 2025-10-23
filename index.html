@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva del Servomotor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    </head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-slate-800/80 backdrop-blur-sm text-white sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-amber-400">Servo Guía</h1>
+            <ul class="hidden md:flex space-x-6 text-sm">
+                <li><a href="#intro" class="hover:text-amber-400 transition-colors">¿Qué es?</a></li>
+                <li><a href="#anatomia" class="hover:text-amber-400 transition-colors">Anatomía</a></li>
+                <li><a href="#funcionamiento" class="hover:text-amber-400 transition-colors">Funcionamiento</a></li>
+                <li><a href="#practica" class="hover:text-amber-400 transition-colors">¡A Practicar!</a></li>
+                <li><a href="#proyectos" class="hover:text-amber-400 transition-colors">Proyectos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="intro" class="text-center mb-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">¡Dando Vida a tus Proyectos!</h2>
+            <p class="text-lg md:text-xl text-slate-600 mb-6 max-w-3xl mx-auto">Descubre el increíble servomotor, un componente que te permite controlar el movimiento con una precisión asombrosa. Deja de usar motores que solo giran sin parar y aprende a dominar el ángulo exacto.</p>
+            <div class="w-24 h-24 mx-auto mt-8 relative">
+                <div class="w-full h-full bg-slate-300 rounded-full"></div>
+                <div id="hero-servo-horn" class="absolute top-1/2 left-1/2 w-2 h-10 bg-amber-500 rounded-full" style="transform-origin: 50% 0%; transform: translate(-50%, 0) rotate(0deg);"></div>
+            </div>
+            <p class="text-sm text-slate-500 mt-4">El componente clave en robótica, drones y miles de ideas geniales.</p>
+        </section>
+
+        <section id="anatomia" class="mb-24">
+            <h3 class="text-3xl font-bold text-center mb-2 text-slate-900">Desarmando el Misterio</h3>
+            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Un servomotor no es solo un motor, es un equipo completo en una pequeña caja. Haz clic o pasa el ratón sobre cada parte para descubrir su función.</p>
+            <div class="max-w-xl mx-auto p-4 bg-white rounded-xl shadow-md">
+                <div class="relative w-full h-64 md:h-80 border-2 border-dashed border-slate-300 rounded-lg p-4 grid grid-cols-2 grid-rows-2 gap-4" id="anatomy-diagram">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-slate-300 rounded-full flex items-center justify-center font-bold text-slate-600">SG90</div>
+                    <div class="anatomy-part cursor-pointer bg-sky-100 rounded-lg flex items-center justify-center text-center p-2" data-part="motor">El Músculo<br>(Motor DC)</div>
+                    <div class="anatomy-part cursor-pointer bg-emerald-100 rounded-lg flex items-center justify-center text-center p-2" data-part="engranajes">La Fuerza<br>(Engranajes)</div>
+                    <div class="anatomy-part cursor-pointer bg-rose-100 rounded-lg flex items-center justify-center text-center p-2" data-part="potenciometro">El Tacto<br>(Potenciómetro)</div>
+                    <div class="anatomy-part cursor-pointer bg-amber-100 rounded-lg flex items-center justify-center text-center p-2" data-part="cerebro">El Cerebro<br>(Circuito)</div>
+                </div>
+                <div id="anatomy-info" class="mt-4 p-4 bg-slate-100 rounded-lg min-h-[100px] transition-all">
+                    <h4 id="anatomy-title" class="font-bold text-slate-800 text-lg">Selecciona una parte</h4>
+                    <p id="anatomy-text" class="text-slate-600">Pasa el ratón o haz clic sobre un componente del diagrama para ver qué hace.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="funcionamiento" class="mb-24">
+            <h3 class="text-3xl font-bold text-center mb-2 text-slate-900">El Lenguaje Secreto de los Servos</h3>
+            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">No hablamos al servo con palabras, sino con pulsos eléctricos. La duración (o "ancho") de cada pulso le indica el ángulo al que debe moverse. ¡Prueba el control deslizante para verlo en acción!</p>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="chart-container">
+                    <canvas id="pwmChart"></canvas>
+                </div>
+                <div class="mt-8">
+                    <input id="pwm-slider" type="range" min="0" max="180" value="90" class="w-full">
+                    <div class="text-center mt-4">
+                        <p class="text-lg">Ángulo: <span id="angle-display" class="font-bold text-2xl text-amber-600">90°</span></p>
+                        <p class="text-sm text-slate-500">Duración del pulso: <span id="pulse-display" class="font-semibold">1.5 ms</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="practica" class="mb-24">
+            <h3 class="text-3xl font-bold text-center mb-2 text-slate-900">¡Manos a la Obra!</h3>
+            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Ahora que entiendes la teoría, es hora de practicar. Aquí encontrarás cómo conectar tu servo y dos ejercicios para programarlo, con simuladores para que veas el resultado.</p>
+            
+            <div class="bg-white rounded-xl shadow-md p-2 md:p-4">
+                <div class="flex border-b border-slate-200">
+                    <button class="tab-btn flex-1 p-3 font-semibold text-slate-500 border-b-2 border-transparent" data-tab="conexion">Conexión</button>
+                    <button class="tab-btn flex-1 p-3 font-semibold text-slate-500 border-b-2 border-transparent" data-tab="ejercicio1">Ejercicio 1</button>
+                    <button class="tab-btn flex-1 p-3 font-semibold text-slate-500 border-b-2 border-transparent" data-tab="ejercicio2">Ejercicio 2</button>
+                </div>
+
+                <div id="conexion" class="tab-content p-4 md:p-6">
+                    <h4 class="font-bold text-xl mb-4">Diagrama de Conexión</h4>
+                    <p class="mb-6 text-slate-600">Conectar todo es muy fácil. Sigue este esquema para el servo y el potenciómetro (que usarás en el ejercicio 2).</p>
+                    <div class="w-full bg-slate-100 p-4 rounded-lg flex flex-col md:flex-row gap-8 items-center justify-center">
+                        <div class="text-center">
+                            <div class="font-bold text-lg mb-2">Servomotor SG90</div>
+                            <ul class="space-y-2 text-left list-none bg-white p-4 rounded-md shadow-sm">
+                                <li class="flex items-center"><span class="w-4 h-4 rounded-full bg-orange-500 mr-2"></span>Señal (Naranja) → Pin 9</li>
+                                <li class="flex items-center"><span class="w-4 h-4 rounded-full bg-red-500 mr-2"></span>5V (Rojo) → 5V</li>
+                                <li class="flex items-center"><span class="w-4 h-4 rounded-full bg-yellow-900 mr-2"></span>GND (Café) → GND</li>
+                            </ul>
+                        </div>
+                        <div class="text-4xl text-slate-400">&harr;</div>
+                        <div class="text-center">
+                            <div class="font-bold text-lg mb-2">Potenciómetro</div>
+                            <ul class="space-y-2 text-left list-none bg-white p-4 rounded-md shadow-sm">
+                                <li>Pata Izquierda → GND</li>
+                                <li class="font-bold text-amber-700">Pata Central → Pin A0</li>
+                                <li>Pata Derecha → 5V</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="ejercicio1" class="tab-content p-4 md:p-6 hidden">
+                    <h4 class="font-bold text-xl mb-2">Ejercicio #1: "El Limpiaparabrisas"</h4>
+                    <p class="mb-6 text-slate-600">Programa el servo para que se mueva de 0° a 180° y de regreso, como un limpiaparabrisas. ¡Haz clic en simular para ver el resultado del código!</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-900 text-white p-4 rounded-lg text-sm font-mono overflow-x-auto">
+                            <pre><code>#include &lt;Servo.h&gt;
+Servo miServo;
+void setup() {
+  miServo.attach(9);
+}
+void loop() {
+  for (int angulo = 0; angulo &lt;= 180; angulo++) {
+    miServo.write(angulo);
+    delay(15);
+  }
+  for (int angulo = 180; angulo &gt;= 0; angulo--) {
+    miServo.write(angulo);
+    delay(15);
+  }
+}</code></pre>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-100 p-6 rounded-lg">
+                            <div class="w-32 h-32 relative">
+                               <div class="w-full h-full bg-slate-300 rounded-full"></div>
+                               <div id="sim-servo-1" class="absolute top-1/2 left-1/2 w-3 h-16 bg-sky-500 rounded-full" style="transform-origin: 50% 0%; transform: translate(-50%, 0) rotate(0deg);"></div>
+                            </div>
+                            <button id="simulate-btn-1" class="mt-6 bg-sky-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-sky-700 transition-colors">Simular</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ejercicio2" class="tab-content p-4 md:p-6 hidden">
+                    <h4 class="font-bold text-xl mb-2">Ejercicio #2: ¡Tú Tienes el Control!</h4>
+                    <p class="mb-6 text-slate-600">Usa un potenciómetro como un control remoto para el servo. El truco es "mapear" el valor del potenciómetro (0-1023) al rango del servo (0-180). Mueve el deslizador para simularlo.</p>
+                     <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-900 text-white p-4 rounded-lg text-sm font-mono overflow-x-auto">
+                            <pre><code>#include &lt;Servo.h&gt;
+Servo miServo;
+const int pinPot = A0;
+void setup() {
+  miServo.attach(9);
+}
+void loop() {
+  int valorPot = analogRead(pinPot);
+  int angulo = map(valorPot, 0, 1023, 0, 180);
+  miServo.write(angulo);
+  delay(15);
+}</code></pre>
+                        </div>
+                        <div class="flex flex-col items-center justify-center bg-slate-100 p-6 rounded-lg">
+                            <div class="w-32 h-32 relative mb-4">
+                               <div class="w-full h-full bg-slate-300 rounded-full"></div>
+                               <div id="sim-servo-2" class="absolute top-1/2 left-1/2 w-3 h-16 bg-rose-500 rounded-full" style="transform-origin: 50% 0%; transform: translate(-50%, 0) rotate(90deg);"></div>
+                            </div>
+                            <input id="pot-slider" type="range" min="0" max="180" value="90" class="w-full max-w-xs">
+                             <p class="text-center mt-2">Ángulo: <span id="pot-angle" class="font-bold text-xl">90°</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-2 text-slate-900">Ahora te Toca a Ti</h3>
+            <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">¡Felicidades, ya dominas los servos! Ahora puedes usar este conocimiento para crear proyectos increíbles. Aquí tienes algunas ideas para empezar.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <span class="text-4xl">🦾</span>
+                    <h4 class="font-bold mt-2">Brazo Robótico</h4>
+                    <p class="text-sm text-slate-500 mt-1">Usa varios servos para crear un brazo que pueda agarrar y mover objetos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <span class="text-4xl">🚧</span>
+                    <h4 class="font-bold mt-2">Barrera Automática</h4>
+                    <p class="text-sm text-slate-500 mt-1">Combina un servo con un sensor de distancia para crear una barrera que se abra sola.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                     <span class="text-4xl">🤖</span>
+                    <h4 class="font-bold mt-2">Robot Explorador</h4>
+                    <p class="text-sm text-slate-500 mt-1">Monta un sensor en un servo para que tu robot pueda "mirar" a su alrededor.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <span class="text-4xl">🎯</span>
+                    <h4 class="font-bold mt-2">Catapulta Miniatura</h4>
+                    <p class="text-sm text-slate-500 mt-1">Usa la fuerza del servo para construir una pequeña catapulta que puedas controlar.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white text-center py-6">
+        <p class="text-slate-400">Guía Interactiva del Servomotor. Creada para aprender y experimentar.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
